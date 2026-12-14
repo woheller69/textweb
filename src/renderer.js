@@ -1683,7 +1683,7 @@ async function renderMarkdown(page, options = {}) {
           if (p.interactives.length > 0) {
             // Track which refs were already embedded via regex
             const embeddedRefs = new Set(
-              (text.match(/\[(\d+)\]/g) || []).map(s => parseInt(s.slice(1, -1)))
+              (text.match(/@@REF(\d+)@@/g) || []).map(s => parseInt(s.match(/\d+/)[0]))
             );
 
             const FORM_TAGS = ['input', 'button', 'select', 'textarea'];
