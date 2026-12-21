@@ -113,6 +113,11 @@ class AgentBrowser {
      * @type {boolean}
      */
     this.autoLoadStorage = true;
+    /**
+     * Whether to embed interactive element references (e.g., `<1>`) in output text.
+     * @type {boolean}
+     */
+    this.embedRefs = options.embedRefs ?? true;
   }
 
   /**
@@ -273,6 +278,7 @@ class AgentBrowser {
       this.lastResult = await renderMarkdown(this.page, {
         scrollY: this.scrollY,
         renderHeight: null,  //NEW: always render full page
+        embedRefs: this.embedRefs,
       });
 
       console.log('\n📊 Meta Summary:\n');
