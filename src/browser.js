@@ -118,6 +118,12 @@ class AgentBrowser {
      * @type {boolean}
      */
     this.embedRefs = options.embedRefs ?? true;
+
+    /**
+     *  Whether to show render logs
+     *  @type {boolean}
+     */
+    this.debug = options.debug ?? false;
   }
 
   /**
@@ -298,7 +304,7 @@ class AgentBrowser {
 
       console.log(`  Current Page: ${currentPageData.pageIdx + 1}`);
       console.log(`  TotalPages: ${currentPageData.totalPages}`);
-      console.log(`  RenderLog: ${this.lastResult.logs}`);
+      if (this.debug) console.log(`  RenderLog: \n${this.lastResult.logs}\n`);
 
       return currentPageData;
     }
