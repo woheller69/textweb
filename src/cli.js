@@ -53,10 +53,6 @@ function parseArgs() {
         options.debug = true;
         break;
 
-      case '--debug':
-        options.debug = true;
-        break;
-
       default:
         if (!arg.startsWith('-') && !options.url) {
           options.url = arg;
