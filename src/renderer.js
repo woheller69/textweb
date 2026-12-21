@@ -11,6 +11,7 @@
  * @param {Object} options - Rendering options
  * @param {number} [options.scrollY=window.scrollY] - Vertical scroll position (in document pixels)
  * @param {number|null} [options.renderHeight=null] - Max vertical range to render (null = full page)
+ * @param {boolean} [options.embedRefs=true] - Whether to embed interactive element references (e.g., `<1>`) in the output
  * @returns {Promise<Object>} Render result:
  *   - view {string} – Markdown-formatted content
  *   - nav {string} – Markdown-formatted navigation content (headers, footers, sidebars, etc.)
@@ -23,10 +24,10 @@
  */
 
 async function renderMarkdown(page, options = {}) {
-  const { scrollY = 0, renderHeight = null } = options;
+  const { scrollY = 0, renderHeight = null, embedRefs = true } = options;
 
   const result = await page.evaluate(
-    ({ scrollY, renderHeight }) => {
+    ({ scrollY, renderHeight, embedRefs }) => {
       // ─── LOGGING SYSTEM ─────────────────────────────────────────────────────
       // Collect logs in an array. We track the index to ensure correct order.
       const browserLogs = [];
@@ -1739,16 +1740,21 @@ async function renderMarkdown(page, options = {}) {
         }
 
         // 3. Replace placeholders in *both* markdowns
-        markdown = markdown.replace(/@@REF(\d+)@@/g, (match, oldRefIdStr) => {
-          const oldRefId = parseInt(oldRefIdStr);
-          const newRefId = refToNewId[oldRefId];
-          return `<${newRefId}>`;
-        });
-        navMarkdown = navMarkdown.replace(/@@REF(\d+)@@/g, (match, oldRefIdStr) => {
-          const oldRefId = parseInt(oldRefIdStr);
-          const newRefId = refToNewId[oldRefId];
-          return `<${newRefId}>`;
-        });
+        if (embedRefs) {
+          markdown = markdown.replace(/@@REF(\d+)@@/g, (match, oldRefIdStr) => {
+            const oldRefId = parseInt(oldRefIdStr);
+            const newRefId = refToNewId[oldRefId];
+            return `<${newRefId}>`;
+          });
+          navMarkdown = navMarkdown.replace(/@@REF(\d+)@@/g, (match, oldRefIdStr) => {
+            const oldRefId = parseInt(oldRefIdStr);
+            const newRefId = refToNewId[oldRefId];
+            return `<${newRefId}>`;
+          });
+        } else {
+          markdown = markdown.replace(/@@REF(\d+)@@/g, '');
+          navMarkdown = navMarkdown.replace(/@@REF(\d+)@@/g, '');
+        }
 
         // 4. Replace elementMap
         elementMap = reorderedMap;
@@ -1779,7 +1785,7 @@ async function renderMarkdown(page, options = {}) {
         logs: browserLogs.join('\n') // <--- Return the collected logs
       };
     },
-    { scrollY, renderHeight }
+    { scrollY, renderHeight, embedRefs }
   );
 
   return result;
