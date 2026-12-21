@@ -27,7 +27,8 @@ function parseArgs() {
     url: null,
     interactive: false,
     help: false,
-    embedRefs: true
+    embedRefs: true,
+    debug: false,
   };
 
   for (let i = 0; i < args.length; i++) {
@@ -46,6 +47,10 @@ function parseArgs() {
 
       case '--no-embed-refs':
         options.embedRefs = false;
+        break;
+
+      case '--debug':
+        options.debug = true;
         break;
 
       default:
@@ -74,6 +79,7 @@ OPTIONS:
   --interactive, -i                  Interactive REPL mode
   --help, -h                         Show this help message
   --no-embed-refs                    Omit <N> references from output text
+  --debug                            Show render logs for debugging
 
 EXAMPLES:
   textweb https://example.com
@@ -109,7 +115,8 @@ INTERACTIVE COMMANDS:
 async function render(url, options) {
   const browser = new AgentBrowser({
     headless: false,
-    embedRefs: options.embedRefs
+    embedRefs: options.embedRefs,
+    debug: options.debug,
   });
 
   try {
