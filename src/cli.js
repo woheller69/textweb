@@ -26,7 +26,8 @@ function parseArgs() {
   const options = {
     url: null,
     interactive: false,
-    help: false
+    help: false,
+    embedRefs: true
   };
 
   for (let i = 0; i < args.length; i++) {
@@ -41,6 +42,10 @@ function parseArgs() {
       case '--help':
       case '-h':
         options.help = true;
+        break;
+
+      case '--no-embed-refs':
+        options.embedRefs = false;
         break;
 
       default:
@@ -68,6 +73,7 @@ USAGE:
 OPTIONS:
   --interactive, -i                  Interactive REPL mode
   --help, -h                         Show this help message
+  --no-embed-refs                    Omit <N> references from output text
 
 EXAMPLES:
   textweb https://example.com
@@ -102,7 +108,8 @@ INTERACTIVE COMMANDS:
  */
 async function render(url, options) {
   const browser = new AgentBrowser({
-    headless: false
+    headless: false,
+    embedRefs: options.embedRefs
   });
 
   try {
@@ -139,7 +146,7 @@ async function render(url, options) {
 async function interactive(url, options) {
   const browser = new AgentBrowser({
     cols: options.cols,
-
+    embedRefs: options.embedRefs,
     headless: false
   });
 
