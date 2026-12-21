@@ -48,6 +48,7 @@ function parseArgs() {
       case '--no-embed-refs':
         options.embedRefs = false;
         break;
+
       case '--debug':
         options.debug = true;
         break;
