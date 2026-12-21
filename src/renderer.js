@@ -1752,7 +1752,7 @@ async function renderMarkdown(page, options = {}) {
 
         // 4. Replace elementMap
         elementMap = reorderedMap;
-}
+      }
 
       // After all refs are embedded and markdown built...
       // Post-process elementMap to truncate safely:
